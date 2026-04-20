@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Проверка текста по требованиям о русском языке</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Локальный инструмент</p>
+        <h1>Проверка текста на риски по требованиям о русском языке</h1>
+        <p class="subtitle">
+          Вставьте текст сайта, баннера, письма или вывески. Инструмент подсветит явные и спорные места,
+          покажет причину риска и предложит более безопасные замены.
+        </p>
+      </div>
+      <div class="hero-note">
+        <strong>Важно:</strong> это не юридическое заключение. Инструмент лучше всего ловит явные риски:
+        латиницу, иностранные аббревиатуры, англицизмы из базы и смешанное написание.
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls-panel">
+        <div class="section-title-row">
+          <h2>Исходный текст</h2>
+          <div class="button-row compact">
+            <button id="sampleBtn" class="secondary">Подставить пример</button>
+            <button id="clearBtn" class="ghost">Очистить</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Контекст</span>
+          <select id="contextSelect">
+            <option value="public" selected>Публичная информация для потребителя</option>
+            <option value="advertising">Реклама / продающий текст</option>
+            <option value="email">Письмо / сообщение клиенту</option>
+            <option value="internal">Внутренний текст / черновик</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Исключения: бренды, товарные знаки, домены, разрешённые слова</span>
+          <input id="exceptionsInput" type="text" placeholder="Например: OpenAI, ChatGPT, Dominion, B2B Club" />
+          <small>Сюда можно вписать то, что не нужно подсвечивать.</small>
+        </label>
+
+        <label class="field">
+          <span>Текст</span>
+          <textarea id="sourceText" rows="16" placeholder="Вставьте предложение, абзац или весь текст страницы"></textarea>
+        </label>
+
+        <div class="button-row">
+          <button id="analyzeBtn" class="primary">Проверить текст</button>
+          <button id="copyReportBtn" class="secondary">Скопировать отчёт</button>
+          <button id="downloadReportBtn" class="ghost">Скачать отчёт</button>
+        </div>
+
+        <label class="field upload-field">
+          <span>Или загрузите TXT / HTML / MD</span>
+          <input id="fileInput" type="file" accept=".txt,.html,.htm,.md,.csv" />
+        </label>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="section-title-row">
+          <h2>Результат</h2>
+          <div id="summaryBadges" class="badges"></div>
+        </div>
+
+        <div id="analysisMeta" class="meta-box">
+          Выберите контекст и нажмите «Проверить текст».
+        </div>
+
+        <div id="highlightedText" class="highlighted-text empty">
+          Здесь появится подсветка спорных фрагментов.
+        </div>
+
+        <div id="findingsList" class="findings-list"></div>
+      </section>
+    </main>
+
+    <section class="panel knowledge-panel">
+      <div class="section-title-row">
+        <h2>База правил</h2>
+        <button id="toggleKnowledgeBtn" class="ghost">Показать / скрыть</button>
+      </div>
+      <div id="knowledgeContent" class="knowledge-content hidden"></div>
+    </section>
+  </div>
+
+  <script src="knowledge-base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
